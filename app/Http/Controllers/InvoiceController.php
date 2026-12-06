@@ -38,6 +38,10 @@ class InvoiceController extends Controller
             'businessProfile' => $businessProfile,
         ]);
 
-        return $pdf->download("Invoice-{$invoice->invoice_number}.pdf");
+        // Invoice numbers may contain "/" or "\" (e.g. INV/2026/001), which are
+        // not allowed in Content-Disposition filenames and cause a 500.
+        $safeNumber = str_replace(['/', '\\'], '-', $invoice->invoice_number);
+
+        return $pdf->download("Invoice-{$safeNumber}.pdf");
     }
 }

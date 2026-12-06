@@ -22,6 +22,10 @@ class PaystackSubaccountService
     public function createSubaccount(array $data): ?string
     {
         try {
+            // Users sometimes enter account numbers with spaces (e.g. "812 3102 835"),
+            // which Paystack rejects as invalid. Keep digits only.
+            $data['account_number'] = preg_replace('/\D/', '', $data['account_number'] ?? '');
+
             // Get platform commission percentage from settings (default 2%)
             $platformCommissionPercentage = (float) PaymentSetting::get('service_charge_percentage', 2);
 
@@ -102,6 +106,8 @@ class PaystackSubaccountService
     public function validateAccount(string $accountNumber, string $bankCode): ?array
     {
         try {
+            $accountNumber = preg_replace('/\D/', '', $accountNumber);
+
             $response = Http::withHeaders([
                 'Authorization' => 'Bearer ' . $this->secretKey,
             ])->get($this->baseUrl . '/bank/resolve', [
