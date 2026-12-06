@@ -293,6 +293,12 @@
                     :updatedAt="$invoice->document_hash_updated_at"
                 />
 
+                <!-- Kinvoice Promo -->
+                <div class="mt-8 p-4 rounded-lg border border-purple-300 bg-purple-50 text-center">
+                    <p class="text-sm font-semibold text-purple-900">We’ll launch your business website in under 7 days for less than ₦1 million. Guaranteed.</p>
+                    <p class="mt-1 text-sm text-purple-800">Email <a href="mailto:sales@kinvoice.ng" class="underline font-medium">sales@kinvoice.ng</a> to get started.</p>
+                </div>
+
                 <!-- Footer -->
                 <div class="mt-8 pt-8 border-t border-gray-200 text-center text-sm text-gray-500">
                     <p>Thank you for your business!</p>

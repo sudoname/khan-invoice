@@ -68,6 +68,8 @@ class InvoiceSentNotification extends Notification
             ->action('Pay Now', $payNowUrl)
             ->line('Or view invoice: ' . $publicInvoiceUrl)
             ->line('Please ensure payment is made before the due date.')
+            ->line('---')
+            ->line('**We’ll launch your business website in under 7 days for less than ₦1 million. Guaranteed.** Email sales@kinvoice.ng to get started.')
             ->salutation('Best regards, ' . ($this->invoice->businessProfile->business_name ?? config('app.name')));
     }
 

@@ -337,6 +337,12 @@
             </div>
         @endif
 
+        <!-- Kinvoice Promo -->
+        <div style="margin-top: 25px; padding: 12px; background-color: #f3effa; border: 1px solid #764ba2; text-align: center; font-size: 9.5pt; color: #4a2d73;">
+            <p style="font-weight: bold;">We’ll launch your business website in under 7 days for less than ₦1 million. Guaranteed.</p>
+            <p style="margin-top: 4px;">Email sales@kinvoice.ng to get started.</p>
+        </div>
+
         <!-- Footer -->
         <div class="footer-text">
             <p>Thank you for your business!</p>
